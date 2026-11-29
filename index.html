@@ -285,6 +285,69 @@
     color:var(--taupe);
     font-size:12.5px;
   }
+  /* ---- Saigon food & beer wishlist ---- */
+  .fx{margin-top:28px;border-top:1px solid var(--line);padding-top:20px;}
+  .fx h4{font-family:'Fraunces',serif;font-weight:500;font-size:20px;margin:0 0 4px;color:var(--taupe);}
+  .fx .fx-sub{font-size:13px;color:var(--taupe);margin:0 0 12px;}
+  .fx-note{background:var(--offwhite);border-left:3px solid var(--ochre);padding:10px 12px;font-size:13px;margin:10px 0;border-radius:4px;}
+  .fx-note b{color:var(--charcoal);}
+  .fx-tabs,.fx-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
+  .fx-tabs button,.fx-chips button,.fx-btn{font-family:'Inter',sans-serif;font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--ochre);background:var(--white);color:var(--charcoal);cursor:pointer;}
+  .fx-tabs button.active,.fx-chips button.active{background:var(--ochre);color:var(--white);}
+  .fx-chips button{border-color:var(--line);font-size:12px;padding:5px 10px;}
+  .fx-chips button.active{border-color:var(--ochre);}
+  #fxMap{height:380px;width:100%;border:1px solid var(--line);border-radius:8px;margin:8px 0;z-index:0;}
+  .fx-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--taupe);margin-bottom:10px;}
+  .fx-progress{display:flex;align-items:center;gap:10px;font-size:13px;margin:10px 0;}
+  .fx-bar{flex:1;height:6px;background:var(--offwhite);border-radius:3px;overflow:hidden;}
+  .fx-bar i{display:block;height:100%;background:var(--ochre);width:0;transition:width .2s;}
+  .fx details{border-top:1px solid var(--line);}
+  .fx details>summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:8px;}
+  .fx details>summary::-webkit-details-marker{display:none;}
+  .fx details>summary span{font-weight:400;color:var(--taupe);font-size:12px;}
+  .fx-row{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);align-items:flex-start;}
+  .fx-row:first-of-type{border-top:none;}
+  .fx-row.hidden{display:none;}
+  .fx-row.done .fx-name{text-decoration:line-through;opacity:.55;}
+  .fx-row.near{background:#FBF3E4;}
+  .fx-row input{margin-top:5px;accent-color:var(--ochre);width:18px;height:18px;flex:none;}
+  .fx-num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--charcoal);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:600;}
+  .fx-num.beer{border-radius:6px;background:var(--taupe);}
+  .fx-body{flex:1;min-width:0;}
+  .fx-name{font-weight:600;font-size:14px;}
+  .fx-star{color:var(--ochre);}
+  .fx-badge{font-size:10.5px;padding:1px 7px;border-radius:999px;background:var(--ochre);color:#fff;margin-left:4px;vertical-align:1px;white-space:nowrap;}
+  .fx-badge.sel{background:var(--taupe);}
+  .fx-meta{font-size:12.5px;color:var(--taupe);}
+  .fx-more{display:none;font-size:13px;margin-top:6px;}
+  .fx-row.open .fx-more{display:block;}
+  .fx-more a,.fx-links a,.fx-links button{font-size:12px;color:var(--charcoal);border:1px solid var(--line);background:var(--white);padding:4px 9px;border-radius:999px;text-decoration:none;cursor:pointer;font-family:'Inter',sans-serif;}
+  .fx-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+  .fx-toggle{background:none;border:none;color:var(--ochre);font-size:12px;cursor:pointer;padding:0;font-family:'Inter',sans-serif;}
+  .fx-pin{background:var(--ochre);border:2px solid #fff;color:#fff;font:600 11px 'Inter',sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.4);}
+  .fx-pin.food{border-radius:50%;}
+  .fx-pin.beer{border-radius:4px;background:var(--charcoal);}
+  .fx-pin.both{border-radius:50%;background:var(--ochre);outline:3px solid var(--charcoal);}
+  .fx-pin.hotel{border-radius:50%;background:#fff;color:var(--charcoal);border-color:var(--charcoal);font-size:14px;}
+  .fx-pin.dim{opacity:.25;}
+  .fx-pin.nearp{outline:3px solid #2e7d32;}
+  .fx-budget{font-size:13px;margin:8px 0;}
+  .fx-budget td{padding:3px 10px 3px 0;vertical-align:top;}
+  .fx-hours{width:100%;border-collapse:collapse;font-size:12px;}
+  .fx-hours td,.fx-hours th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;}
+  .fx-open{color:#2e7d32;font-weight:600;}
+  .fx-closed{color:#b23a2e;}
+
+  /* ---- city guide as its own page ---- */
+  .leg.stay.has-guide{cursor:pointer;}
+  .leg.stay.has-guide .guide-hint{font-size:12px;color:var(--ochre);margin-top:2px;}
+  #cityPage{position:fixed;inset:0;background:var(--ivory);z-index:1000;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;}
+  #cityPage.open{display:block;}
+  .cp-bar{position:sticky;top:0;z-index:5;background:var(--charcoal-bg);color:var(--ivory);padding:12px 16px;display:flex;align-items:center;gap:12px;}
+  .cp-bar button{font-family:'Inter',sans-serif;font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid var(--ochre);background:transparent;color:var(--ivory);cursor:pointer;flex:none;}
+  .cp-bar .cp-title{font-family:'Fraunces',serif;font-size:17px;line-height:1.2;}
+  .cp-wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px;}
+  .cp-wrap .city-card{margin-bottom:0;}
 </style>
 </head>
 <body>
@@ -311,15 +374,15 @@
 
   <div class="timeline" id="timeline"></div>
 
-  <h2 class="section-title">City guide</h2>
-  <p class="section-sub">Dining and things to do at every stop along the way</p>
-
-  <div class="city-nav" id="cityNav"></div>
-  <div id="cityCards"></div>
+  <!-- city guides live here and open as their own page from the timeline -->
+  <div class="city-nav" id="cityNav" style="display:none"></div>
+  <div id="cityCards" style="display:none"></div>
 
 </div>
 
 <footer>Built for the December–January loop &middot; fares and picks current as of booking</footer>
+
+<div id="cityPage" role="dialog" aria-label="City guide"><div class="cp-bar"><button id="cpBack">← Back</button><span class="cp-title" id="cpTitle"></span></div><div class="cp-wrap" id="cpBody"></div></div>
 
 <script>
 const MYR_PER_CHF = 4.92;
@@ -365,12 +428,15 @@ function setCur(c){
   renderTimeline();
 }
 
+const GUIDE_IDS = {'Kuala Lumpur':'kul','Ho Chi Minh City':'hcmc','Seoul':'seoul','Kagoshima':'jp','Taipei':'tpe','Bangkok':'bkk','Manila':'mnl'};
 function renderTimeline(){
   const timeline = document.getElementById('timeline');
   timeline.innerHTML = '';
   legs.forEach(l => {
     const el = document.createElement('div');
-    el.className = 'leg' + (l.stay ? ' stay' : '');
+    const gid = l.stay ? GUIDE_IDS[l.route] : null;
+    el.className = 'leg' + (l.stay ? ' stay' : '') + (gid ? ' has-guide' : '');
+    if (gid) { el.tabIndex = 0; el.setAttribute('role','button'); el.onclick = () => { location.hash = 'guide-' + gid; }; el.onkeydown = e => { if (e.key === 'Enter') location.hash = 'guide-' + gid; }; }
     const priceLabel = typeof l.price === 'number' ? (l.price > 0 ? fmt(amount(l)) : '') : l.price;
     el.innerHTML = `
       <div class="stub"><div class="date">${l.month}</div><div class="day">${l.stub}</div></div>
@@ -378,6 +444,7 @@ function renderTimeline(){
         <div>
           <div class="route">${l.route}</div>
           <div class="detail">${l.detail}</div>
+          ${gid ? '<div class="guide-hint">City guide ›</div>' : ''}
         </div>
         ${priceLabel ? `<div class="price">${priceLabel}</div>` : ''}
       </div>`;
@@ -589,7 +656,7 @@ function renderCities(){
       `;
     }
 
-    card.innerHTML = groupsHtml + escapeHtml;
+    card.innerHTML = groupsHtml + escapeHtml + (c.id === 'hcmc' ? '<div class="fx" id="fx"></div>' : '');
     cardsWrap.appendChild(card);
   });
 }
@@ -602,6 +669,7 @@ function showCity(id){
   document.querySelectorAll('.city-card').forEach(c => {
     c.classList.toggle('active', c.id === 'card-' + id);
   });
+  if (id === 'hcmc') fxShown();
 }
 
 function showEscape(btn, id){
@@ -612,7 +680,377 @@ function showEscape(btn, id){
   parent.querySelector('#escape-' + id).classList.add('active');
 }
 
+/* ---- Saigon food & beer wishlist (Dec 18–21) ---- */
+const FX_CITY = 'Ho Chi Minh City, Vietnam';
+const FX_HOTEL = {name:'A House Saigon (start & end)', addr:'18bis/9 Nguyễn Thị Minh Khai', ll:[10.7858,106.6985]};
+const FX_VND_PER_MYR = 6200; // approximate, check before the trip
+const FX_MYR_PER_CHF = 4.92;
+// ll = approximate street-level pin (not surveyed). Google Maps links use the address text.
+const FX_FOOD = [
+ // period: am / pm / eve
+ {k:'phominh',p:'am',t:'06:30',n:1,name:'Phở Minh',star:1,m:'bib',dish:'Beef phở and pâté chaud',addr:'63/6 Pasteur',mode:'grab',ll:[10.7795,106.6990]},
+ {k:'hoama',p:'am',t:'07:15',n:2,name:'Bánh Mì Hòa Mã',star:1,dish:'Sizzling breakfast skillet',addr:'53 Cao Thắng',mode:'grab',ll:[10.7683,106.6830],tip:'Go before 10 AM.'},
+ {k:'phophuong',p:'am',t:'08:00',n:3,name:'Phở Phượng',star:1,m:'bib',dish:'Oxtail phở',addr:'25 Hoàng Sa',mode:'grab',ll:[10.7898,106.6945]},
+ {k:'bayho',p:'am',t:'08:35',n:4,name:'Bánh Mì Bảy Hổ',dish:'Traditional pâté bánh mì',addr:'19 Huỳnh Khương Ninh',mode:'walk',ll:[10.7890,106.6980]},
+ {k:'tayho',p:'am',t:'09:00',n:5,name:'Bánh Cuốn Tây Hồ',m:'bib',dish:'Steamed rice rolls',addr:'127 Đinh Tiên Hoàng',mode:'walk',ll:[10.7915,106.6925]},
+ {k:'church',p:'am',t:'09:30',n:0,name:'Tân Định Church & Market',sight:1,dish:'Sightseeing break (not a food stop)',addr:'Tân Định',mode:'walk',ll:[10.7889,106.6903]},
+ {k:'xeo46a',p:'am',t:'10:00',n:6,name:'Bánh Xèo 46A',star:1,m:'bib',dish:'Crispy Vietnamese pancake',addr:'46 Đinh Công Tráng',mode:'walk',ll:[10.7908,106.6905]},
+ {k:'baghien',p:'am',t:'10:45',n:7,name:'Cơm Tấm Ba Ghiền',star:1,m:'bib',dish:'Charcoal-grilled pork chop with broken rice',addr:'84 Đặng Văn Ngữ',mode:'grab',ll:[10.7935,106.6770]},
+ {k:'rieuyen',p:'am',t:'11:30',n:8,name:'Bún Riêu Yến',star:1,m:'bib',dish:'Crab and tomato noodle soup',addr:'1346 Trường Sa',mode:'grab',ll:[10.7985,106.6650]},
+ {k:'hoangvan',p:'am',t:'12:10',n:9,name:'Bún Thịt Nướng Hoàng Văn',star:1,m:'sel',dish:'Grilled pork vermicelli',addr:'137 Chấn Hưng',mode:'grab',ll:[10.7845,106.6535]},
+ {k:'kydong',p:'am',t:'13:00',n:10,name:'Phở Miến Gà Kỳ Đồng',m:'bib',dish:'Chicken glass noodles',addr:'14/5 Bis Kỳ Đồng',mode:'grab',ll:[10.7835,106.6870]},
+ {k:'hongphat',p:'pm',t:'13:40',n:11,name:'Hồng Phát',m:'bib',dish:'Dry Cambodian-style noodles',addr:'389–391 Võ Văn Tần',mode:'grab',ll:[10.7730,106.6845]},
+ {k:'lieng',p:'pm',t:'14:05',n:12,name:'Cô Liêng',star:1,m:'sel',dish:'Grilled betel-leaf beef',addr:'321 Võ Văn Tần',mode:'walk',ll:[10.7722,106.6860]},
+ {k:'botchien',p:'pm',t:'14:30',n:13,name:'Bột Chiên Đạt Thành',star:1,dish:'Crispy fried rice cakes with egg',addr:'Hẻm 258/34 Võ Văn Tần',mode:'walk',ll:[10.7715,106.6870],tip:'Reportedly relocated: do NOT use the old 277 Võ Văn Tần address. Confirm the new spot on the day.'},
+ {k:'cheoleo',p:'pm',t:'14:55',n:14,name:'Cheo Leo Cafe',star:1,dish:'Traditional cloth-filter coffee',addr:'109/36 Nguyễn Thiện Thuật',mode:'walk',ll:[10.7675,106.6785]},
+ {k:'bokho',p:'pm',t:'15:30',n:15,name:'Bò Kho Gánh',star:1,m:'bib',dish:'Beef rib and tendon stew',addr:'029 Lô H, Chung cư Ngô Gia Tự',mode:'grab',ll:[10.7640,106.6700]},
+ {k:'chemam',p:'pm',t:'15:55',n:16,name:'Chè Mâm Khánh Vy',star:1,dish:'Dessert tasting tray',addr:'032 Lô H, Chung cư Ngô Gia Tự',mode:'walk',ll:[10.7642,106.6702],tip:'Opens around 3 PM.'},
+ {k:'canhcua',p:'pm',t:'16:35',n:17,name:'Bánh Canh Cua Bà Ba',star:1,m:'bib',dish:'Thick crab noodle soup',addr:'84/6 Nguyễn Biểu',mode:'grab',ll:[10.7547,106.6830]},
+ {k:'trangtron',p:'pm',t:'17:10',n:18,name:'Bánh Tráng Trộn Chú Viên',dish:'Mixed rice paper salad',addr:'38 Nguyễn Thượng Hiền',mode:'grab',ll:[10.7690,106.6830]},
+ {k:'banhmi37',p:'pm',t:'17:30',n:19,name:'Bánh Mì 37',star:1,dish:'Charcoal-grilled pork bánh mì',addr:'Hẻm 39 Nguyễn Trãi',mode:'walk',ll:[10.7685,106.6910],tip:'Go before 6 PM.'},
+ {k:'huynhhoa',p:'pm',t:'17:50',n:20,name:'Bánh Mì Huỳnh Hoa',star:1,dish:'Loaded cold-cut and pâté bánh mì',addr:'26 Lê Thị Riêng',mode:'walk',ll:[10.7716,106.6914],both:'B16'},
+ {k:'xoiga',p:'pm',t:'18:20',n:21,name:'Xôi Gà Number One',m:'sel',dish:'Chicken sticky rice',addr:'15 Nguyễn Trung Trực',mode:'walk',ll:[10.7745,106.7005]},
+ {k:'chuyenky',p:'pm',t:'18:50',n:22,name:'Tiệm Cơm Thố Chuyên Ký',star:1,m:'bib',dish:'Black silkie chicken herbal soup',addr:'67 Tôn Thất Đạm',mode:'walk',ll:[10.7715,106.7040],both:'B10'},
+ {k:'bunbo14b',p:'eve',t:'19:30',n:23,name:'Bún Bò Huế 14B',m:'bib',dish:'Spicy beef noodle soup',addr:'14B Đường số 46, Quận 4',mode:'grab',ll:[10.7585,106.7060]},
+ {k:'supcua',p:'eve',t:'19:55',n:24,name:'Súp Cua Hằng',star:1,dish:'Crab soup with century egg or pig’s brain',addr:'243/29G Tôn Đản, Quận 4',mode:'grab',ll:[10.7570,106.7050],tip:'Go before 9 PM.'},
+ {k:'phalau',p:'eve',t:'20:15',n:25,name:'Phá Lấu Dì Nủi',star:1,dish:'Coconut beef offal stew with baguette',addr:'Hẻm Tôn Đản, Quận 4',mode:'walk',ll:[10.7565,106.7060]},
+ {k:'ocoanh',p:'eve',t:'21:00',n:26,name:'Ốc Oanh',star:1,m:'sel',dish:'Snails, shellfish, scallops and beer',addr:'534 Vĩnh Khánh, Quận 4',mode:'walk',ll:[10.7604,106.7038]}
+];
+const FX_ZONES = {
+ A:{t:'Little Japan',time:'1:30–4:15 pm',day:'Fri 18 Dec',c:'#c0392b'},
+ B:{t:'Opera House & Riverfront',time:'4:15–6 pm',day:'Fri 18 Dec',c:'#2471a3'},
+ C:{t:'Hidden Gems & Michelin Food',time:'6–7:45 pm',day:'Fri 18 Dec',c:'#27ae60'},
+ D:{t:'Historic Breweries & Bến Thành',time:'7:45–9:15 pm',day:'Fri 18 Dec',c:'#8e44ad'},
+ E:{t:'Traditional Beer & Nightlife',time:'9:15–10:30 pm',day:'Fri 18 Dec',c:'#d68910'},
+ F:{t:'District 3 Brewery Tour (optional)',time:'4:30–8:30 pm',day:'Sat 19 Dec',c:'#16a085'},
+ G:{t:'Canal-side extension (optional)',time:'from 5 pm',day:'Mon 21 Dec',c:'#7f8c8d'}
+};
+const FX_BEER = [
+ {k:'p4',z:'A',n:1,t:'1:45 pm',name:'Pizza 4P’s',cat:'rest',h:[[11,23]],hs:'11 am–11 pm',addr:'8/15 Lê Thánh Tôn',ord:'Burrata Parma ham pizza; crab tomato cream spaghetti',ll:[10.7822,106.7030]},
+ {k:'7b',z:'A',n:2,t:'2:30 pm',star:1,name:'7 Bridges',cat:'brew',h:[[12,26]],hs:'12 pm–2 am',addr:'15B/12 Lê Thánh Tôn',ord:'Dragon IPA, Yuzu Wheat, Nếp Cẩm Lager',ll:[10.7822,106.7032]},
+ {k:'ps26',z:'A',n:3,t:'3 pm',name:'Pasteur Street',cat:'brew',h:[[11,24]],hs:'11 am–12 am',addr:'26A Lê Thánh Tôn',ord:'Chanh Muối, Passion Fruit Wheat',ll:[10.7822,106.7026]},
+ {k:'hod',z:'A',n:4,t:'3:30 pm',star:1,name:'Heart of Darkness',cat:'brew',h:[[11,24]],hs:'11 am–12 am',addr:'31D Lý Tự Trọng',ord:'Dream Sensations Hazy IPA, Kurtz’s Insane IPA, Lemongrass Wit',ll:[10.7810,106.7020]},
+ {k:'opera',z:'B',n:5,t:'4:15 pm',name:'Saigon Opera House',cat:'sight',h:null,hs:'Exterior accessible all day',addr:'7 Công trường Lam Sơn',ord:'Colonial architecture and Đồng Khởi Street',ll:[10.7766,106.7032]},
+ {k:'7bdd',z:'B',n:6,t:'4:30 pm',name:'7 Bridges Đông Du',cat:'brew',h:[[11,25]],hs:'11 am–1 am',addr:'38 Đông Du',ord:'Sơn Trà Haze and seasonal beers',ll:[10.7753,106.7045]},
+ {k:'malt',z:'B',n:7,t:'5 pm',name:'Malt Saigon',cat:'brew',h:[[15,24]],hs:'3 pm–12 am',addr:'46–48 Mạc Thị Bưởi',ord:'Guest beers, shuffleboard, Reuben sandwich',ll:[10.7770,106.7050]},
+ {k:'psf',z:'B',n:8,t:'5:30 pm',name:'Pasteur Street Flagship',cat:'brew',h:[[11,24]],hs:'11 am–12 am',addr:'8 Ngô Đức Kế',ord:'Jasmine IPA',ll:[10.7755,106.7068]},
+ {k:'cafeapt',z:'C',n:9,t:'6 pm',name:'Café Apartments',cat:'cafe',h:[[8,22]],hs:'Most cafés 8 am–10 pm',addr:'42 Nguyễn Huệ',ord:'Coconut coffee; balcony over the walking street',ll:[10.7745,106.7030]},
+ {k:'chuyenky',z:'C',n:10,t:'6:30 pm',name:'Cơm Thố Chuyên Ký',cat:'rest',h:[[10,14],[17,21]],hs:'10 am–2 pm; 5–9 pm',addr:'67 Tôn Thất Đạm',ord:'Herbal chicken soup, claypot rice (Michelin Bib Gourmand)',ll:[10.7715,106.7040],both:'#22'},
+ {k:'snuff',z:'C',n:11,t:'7 pm',name:'Snuffbox Speakeasy',cat:'bar',h:[[14,26]],hs:'2 pm–2 am',addr:'14 Tôn Thất Đạm',ord:'Signature cocktails',ll:[10.7712,106.7042]},
+ {k:'belgo1',z:'C',n:12,t:'7:30 pm',star:1,name:'Belgo',cat:'brew',h:[[11,24]],hs:'11 am–12 am',addr:'29–31 Tôn Thất Thiệp',ord:'Belgian craft beer, mussels, fries, pork knuckle',ll:[10.7725,106.6995]},
+ {k:'pso',z:'D',n:13,t:'7:45 pm',star:1,name:'Pasteur Street Original',cat:'brew',h:[[11,23]],hs:'11 am–11 pm',addr:'144/3 Pasteur',ord:'Jasmine IPA, Cyclo Imperial Chocolate Stout',ll:[10.7770,106.6975]},
+ {k:'mein',z:'D',n:14,t:'8 pm',name:'Bếp Mẹ Ỉn',cat:'rest',m:'bib',h:[[10.5,22.5]],hs:'10:30 am–10:30 pm',addr:'136/9 Lê Thánh Tôn',ord:'Bánh xèo, coconut fried rice',ll:[10.7728,106.6975]},
+ {k:'ewb',z:'D',n:15,t:'8:30 pm',star:1,name:'East West Brewing',cat:'brew',h:[[11,25]],hs:'11 am–1 am',addr:'181–185 Lý Tự Trọng',ord:'Tasting flight, Far East IPA, Independence Stout',ll:[10.7745,106.6985]},
+ {k:'huynhhoa',z:'D',n:16,t:'~8:50–9 pm',name:'Bánh Mì Huynh Hoa',cat:'rest',h:[[6,22]],hs:'6 am–10 pm',addr:'26 Lê Thị Riêng',ord:'Signature bánh mì to share',ll:[10.7716,106.6914],both:'#20'},
+ {k:'biahoi',z:'E',n:17,t:'9:15 pm',star:1,name:'Bia Hơi Hà Nội Nhỏ',cat:'brew',h:[[10,25]],hs:'10 am–1 am',addr:'16 Trịnh Văn Cấn',ord:'Fresh bia hơi and grilled snacks',ll:[10.7690,106.6980]},
+ {k:'rooster',z:'E',n:18,t:'10 pm',name:'Rooster Beers',cat:'brew',h:[[12,25]],hs:'12 pm–1 am',addr:'40 Bùi Viện',ord:'Ô Long tea beer, Đắk Lắk Nitro Stout. Walk Bùi Viện, then GrabCar back.',ll:[10.7670,106.6930]},
+ {k:'biacraft',z:'F',n:19,t:'5 pm',star:1,name:'BiaCraft',cat:'brew',h:[[11,23]],hs:'11 am–11 pm, possibly later',addr:'1 Lê Ngô Cát',ord:'About 50 taps, rotating Vietnamese craft beers. GrabCar from the hotel.',ll:[10.7800,106.6890]},
+ {k:'belgo2',z:'F',n:20,t:'6 pm',name:'Belgo (District 3)',cat:'brew',h:[[11,24]],hs:'11 am–12 am',addr:'2 Lê Ngô Cát',ord:'Belgian-style brewery with distinctive architecture',ll:[10.7802,106.6892]},
+ {k:'psb',z:'F',n:21,t:'7 pm',name:'Pasteur Street Brewhouse',cat:'brew',h:[[11,24]],hs:'11 am–12 am',addr:'23A Ngô Thời Nhiệm',ord:'Beer garden, mini-brewery, experimental beers. GrabCar back.',ll:[10.7810,106.6880]},
+ {k:'biats',z:'G',n:22,t:'5 pm onwards',name:'BiaCraft Trường Sa',cat:'brew',h:[[11,24]],hs:'About 11 am–12 am',addr:'300–302–304 Trường Sa, Phú Nhuận',ord:'About 29 taps; canal-side walk, local dinner, GrabCar both ways',ll:[10.7960,106.6840]}
+];
+const FX_CATS = {brew:'Breweries',rest:'Food',cafe:'Cafés',sight:'Sightseeing',bar:'Cocktail bars'};
+const FX_ICON = {brew:'🍺',rest:'🍜',cafe:'☕',sight:'🏛',bar:'🍸'};
+const FX_PERIOD = {am:['Morning','06:30–13:00'],pm:['Afternoon','13:40–19:15'],eve:['Evening · District 4','19:30–22:00']};
+
+const fx = {view:'crawl', essential:false, open:false, cats:new Set(), sel:null, routes:false, map:null, markers:{}, layers:null, nearKeys:new Set(), visited:{}};
+const fxEsc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fxQ = (name, addr) => encodeURIComponent(name + ', ' + addr + ', ' + FX_CITY);
+const fxDir = (s, mode) => 'https://www.google.com/maps/dir/?api=1&destination=' + fxQ(s.name, s.addr) + '&travelmode=' + (mode || 'walking');
+const fxPlace = s => 'https://www.google.com/maps/search/?api=1&query=' + fxQ(s.name, s.addr);
+function fxRouteLink(list){
+  const pts = list.map(s => fxQ(s.name, s.addr));
+  return 'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=' + pts[pts.length-1] + (pts.length>1 ? '&waypoints=' + pts.slice(0,-1).join('%7C') : '');
+}
+function fxDist(a,b){const R=6371000,r=x=>x*Math.PI/180;const dLa=r(b[0]-a[0]),dLo=r(b[1]-a[1]);const h=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function fxVnHour(){const d=new Date(Date.now()+7*3600*1000);return d.getUTCHours()+d.getUTCMinutes()/60;}
+function fxIsOpen(s){if(!s.h) return s.cat==='sight'?true:null;const t=fxVnHour();return s.h.some(([o,c])=>(t>=o&&t<c)||(t+24>=o&&t+24<c));}
+function fxLoad(){try{fx.visited=JSON.parse(localStorage.getItem('fxVisited')||'{}')||{};}catch(e){fx.visited={};}}
+function fxSave(){try{localStorage.setItem('fxVisited',JSON.stringify(fx.visited));}catch(e){}}
+function fxBadge(m){return m==='bib'?'<span class="fx-badge" title="Michelin Guide Vietnam 2026 (checked against a third-party list, 30 Sep 2026)">Bib Gourmand</span>':m==='sel'?'<span class="fx-badge sel" title="Michelin Guide Vietnam 2026 (checked against a third-party list, 30 Sep 2026)">Michelin Selected</span>':'';}
+function fxCopy(btn, text){
+  const done=()=>{const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200);};
+  try{navigator.clipboard.writeText(text).then(done,()=>{});}catch(e){}
+}
+
+function fxRowFood(s){
+  const key='f:'+s.k, mode=s.mode==='walk'?'walking':'driving';
+  const icon=s.mode==='walk'?'🚶':'🚗';
+  const num = s.n? `<div class="fx-num">${s.n}</div>` : `<div class="fx-num" style="background:var(--taupe)">⛪</div>`;
+  return `<div class="fx-row" data-key="${s.k}" data-star="${s.star?1:0}" data-view="crawl">
+    ${s.n?`<input type="checkbox" data-v="${key}" aria-label="Visited ${fxEsc(s.name)}">`:'<span style="width:18px;flex:none"></span>'}
+    ${num}
+    <div class="fx-body">
+      <div class="fx-name">${s.star?'<span class="fx-star">★</span> ':''}${fxEsc(s.name)}${fxBadge(s.m)}</div>
+      <div class="fx-meta">${s.t} · ${icon} ${s.mode==='walk'?'Walk':'Grab'} · ${fxEsc(s.dish)}</div>
+      <button class="fx-toggle" data-more="1">Details</button>
+      <div class="fx-more">
+        <div>${fxEsc(s.addr)}, Ho Chi Minh City</div>
+        ${s.tip?`<div style="color:var(--ochre)">⚠ ${fxEsc(s.tip)}</div>`:''}
+        ${s.both?`<div>Also on the beer tour (${s.both}).</div>`:''}
+        <div class="fx-links"><a href="${fxDir(s,mode)}" target="_blank" rel="noopener">${icon} Directions</a><a href="${fxPlace(s)}" target="_blank" rel="noopener">Photos &amp; hours</a><button data-copy="${fxEsc(s.addr+', Ho Chi Minh City')}">Copy address</button><button data-zoom="${s.k}">Show on map</button></div>
+      </div>
+    </div></div>`;
+}
+function fxRowBeer(s){
+  const key='b:'+s.k;
+  const z=FX_ZONES[s.z];
+  return `<div class="fx-row" data-key="${s.k}" data-star="${s.star?1:0}" data-cat="${s.cat}" data-view="beer">
+    <input type="checkbox" data-v="${key}" aria-label="Visited ${fxEsc(s.name)}">
+    <div class="fx-num beer">${s.n}</div>
+    <div class="fx-body">
+      <div class="fx-name">${s.star?'<span class="fx-star">★</span> ':'<span style="color:var(--taupe);font-weight:400;font-size:11px">optional </span>'}${FX_ICON[s.cat]} ${fxEsc(s.name)}${fxBadge(s.m)} <span class="fx-open" data-open="${s.k}"></span></div>
+      <div class="fx-meta">${s.t} (suggested) · ${s.z==='F'||s.z==='G'?'🚗 Grab + 🚶':'🚶 Walk'} · ${fxEsc(s.hs)}</div>
+      <button class="fx-toggle" data-more="1">Details</button>
+      <div class="fx-more">
+        <div><b>Order:</b> ${fxEsc(s.ord)}</div>
+        <div>${fxEsc(s.addr)}, Ho Chi Minh City</div>
+        ${s.both?`<div>Also on the food crawl (${s.both}).</div>`:''}
+        <div class="fx-links"><a href="${fxDir(s,'walking')}" target="_blank" rel="noopener">🚶 Directions</a><a href="${fxPlace(s)}" target="_blank" rel="noopener">Photos &amp; hours</a><button data-copy="${fxEsc(s.addr+', Ho Chi Minh City')}">Copy address</button><button data-zoom="${s.k}">Show on map</button></div>
+      </div>
+    </div></div>`;
+}
+
+function fxBuild(root){
+  fxLoad();
+  const cr = ['am','pm','eve'].map(p=>{
+    const list=FX_FOOD.filter(s=>s.p===p), n=list.filter(s=>s.n).length;
+    return `<details data-view="crawl" data-period="${p}" ${p==='am'?'open':''}><summary>${FX_PERIOD[p][0]} <span>${FX_PERIOD[p][1]} · ${n} stops</span></summary>${list.map(fxRowFood).join('')}</details>`;
+  }).join('');
+  const br = Object.keys(FX_ZONES).map(z=>{
+    const list=FX_BEER.filter(s=>s.z===z), Z=FX_ZONES[z];
+    return `<details data-view="beer" data-zone="${z}"><summary><b style="color:${Z.c}">●</b>&nbsp;Zone ${z} · ${Z.t} <span>${Z.day} · ${Z.time}</span></summary>
+      ${list.map(fxRowBeer).join('')}
+      <div class="fx-links" style="margin-bottom:10px"><a href="${fxRouteLink(list)}" target="_blank" rel="noopener">🚶 Full walking route for Zone ${z}</a></div></details>`;
+  }).join('');
+  const lo=2650000, hi=4000000;
+  const myr=v=>Math.round(v/FX_VND_PER_MYR).toLocaleString('en'), chf=v=>Math.round(v/FX_VND_PER_MYR/FX_MYR_PER_CHF).toLocaleString('en');
+  const hrsRows = FX_BEER.map(s=>`<tr><td>${s.n}</td><td>${fxEsc(s.name)}</td><td>${fxEsc(s.hs)}</td></tr>`).join('');
+  root.innerHTML = `
+    <h4>Dec 18–21 · Saigon food &amp; beer wishlist</h4>
+    <p class="fx-sub">Things we want to try, not a fixed schedule. Everything is pinned on the map in case we pass something along the way.</p>
+    <div class="fx-note"><b>Suggested shape for Fri 18 Dec:</b> street-food crawl in the morning and early afternoon, then the beer tour from about 1:30 pm. The afternoon and evening food stops are the alternatives if we skip beer. Sun 20 Dec stays free for the Hôtel des Arts brunch. Tailor measuring also needs a slot on the 18th.</div>
+    <div class="fx-tabs" id="fxTabs">
+      <button data-view="crawl" class="active">Food crawl (26)</button>
+      <button data-view="beer">Beer tour (22)</button>
+      <button data-view="all">Map: both</button>
+    </div>
+    <div class="fx-chips" id="fxChips"></div>
+    <div id="fxMap" aria-label="Map of food and beer stops"></div>
+    <div class="fx-legend"><span>● food crawl stop (numbered)</span><span>■ beer tour stop (numbered)</span><span>◉ on both</span><span>⌂ A House Saigon</span><span>━ walking</span><span>┅ GrabCar</span><span>Pins are approximate. Tap a pin to see stops within 700 m.</span></div>
+    <div class="fx-progress"><span id="fxCount"></span><div class="fx-bar"><i id="fxBar"></i></div></div>
+    <div id="fxList">${cr}${br}</div>
+    <details><summary>Budget &amp; practical notes</summary>
+      <table class="fx-budget"><tr><td><b>Food crawl, two people</b></td><td>VND 2,650,000–4,000,000<br>≈ RM ${myr(lo)}–${myr(hi)} · ≈ CHF ${chf(lo)}–${chf(hi)}</td></tr>
+      <tr><td><b>Per person (half)</b></td><td>≈ RM ${myr(lo/2)}–${myr(hi/2)} · ≈ CHF ${chf(lo/2)}–${chf(hi/2)}</td></tr>
+      <tr><td><b>Beer tour</b></td><td>No budget set yet.</td></tr></table>
+      <div class="fx-note">Includes food, coffee and Grab for the crawl. The fare total above covers flights only, so nothing here is counted twice. Conversion uses about VND ${FX_VND_PER_MYR.toLocaleString('en')} per RM and is an estimate.</div>
+      <ul style="font-size:13px;padding-left:18px;margin:8px 0">
+        <li>Share portions between two people.</li>
+        <li>Bánh Mì Hòa Mã before 10 AM · Chè Mâm Khánh Vy opens around 3 PM · Bánh Mì 37 before 6 PM · Súp Cua Hằng before 9 PM.</li>
+        <li>Bột Chiên Đạt Thành reportedly moved. Do not use 277 Võ Văn Tần.</li>
+        <li>Running behind? Prioritise the District 4 evening.</li>
+        <li>Times are flexible: traffic, queues and sold-out dishes will change things. The 26 food stops are a wishlist.</li>
+        <li>Michelin badges follow the 2026 Vietnam guide as listed by a third-party site (checked 30 Sep 2026). Bếp Mẹ Ỉn’s Bib Gourmand comes from our brief and is not independently checked. Stops with no badge were not found on that list.</li>
+        <li>Beer opening hours and tap lists are provisional. Times use Vietnam time (UTC+7).</li>
+      </ul>
+      <table class="fx-hours"><tr><th>#</th><th>Beer tour venue</th><th>Hours (provisional)</th></tr>${hrsRows}</table>
+    </details>`;
+  // chips
+  const chips = root.querySelector('#fxChips');
+  const mk=(id,label)=>`<button data-chip="${id}">${label}</button>`;
+  chips.innerHTML = mk('essential','★ Essential only') + mk('open','Open now (VN time)') + mk('routes','Show routes')
+    + Object.keys(FX_CATS).map(c=>mk('cat:'+c,FX_ICON[c]+' '+FX_CATS[c])).join('')
+    + ['A','B','C','D','E','F','G'].map(z=>mk('zone:'+z,'Zone '+z)).join('')
+    + mk('per:am','Morning') + mk('per:pm','Afternoon') + mk('per:eve','Evening');
+  root.addEventListener('click', fxClick);
+  root.addEventListener('change', e=>{
+    const v=e.target.dataset&&e.target.dataset.v; if(!v) return;
+    if(e.target.checked) fx.visited[v]=1; else delete fx.visited[v];
+    fxSave(); fxRefresh();
+  });
+  fxRefresh();
+}
+
+function fxClick(e){
+  const t=e.target.closest('button'); if(!t) return;
+  if(t.dataset.view && t.parentElement.id==='fxTabs'){ fx.view=t.dataset.view; fx.sel=null; fxRefresh(true); return; }
+  if(t.dataset.more){ t.closest('.fx-row').classList.toggle('open'); t.textContent=t.closest('.fx-row').classList.contains('open')?'Hide':'Details'; return; }
+  if(t.dataset.copy){ fxCopy(t,t.dataset.copy); return; }
+  if(t.dataset.zoom){ fxFocus(t.dataset.zoom); return; }
+  const c=t.dataset.chip; if(!c) return;
+  if(c==='essential') fx.essential=!fx.essential;
+  else if(c==='open') fx.open=!fx.open;
+  else if(c==='routes') fx.routes=!fx.routes;
+  else if(c.startsWith('cat:')){const k=c.slice(4); fx.cats.has(k)?fx.cats.delete(k):fx.cats.add(k); if(fx.view==='crawl') fx.view='beer';}
+  else if(c.startsWith('zone:')){const k=c.slice(5); fx.sel=fx.sel===k?null:k; fx.view='beer';}
+  else if(c.startsWith('per:')){const k=c.slice(4); fx.sel=fx.sel===k?null:k; fx.view='crawl';}
+  fxRefresh(true);
+}
+
+function fxMatchFood(s){ if(fx.view==='beer') return false; if(fx.essential&&!s.star) return false; if(fx.cats.size) return false; if(fx.sel&&['am','pm','eve'].includes(fx.sel)&&s.p!==fx.sel) return false; if(fx.sel&&'ABCDEFG'.includes(fx.sel)&&fx.sel.length===1&&!['am','pm','eve'].includes(fx.sel)) return false; if(fx.open&&false) return false; return true; }
+function fxMatchBeer(s){ if(fx.view==='crawl') return false; if(fx.essential&&!s.star) return false; if(fx.cats.size&&!fx.cats.has(s.cat)) return false; if(fx.sel&&'ABCDEFG'.includes(fx.sel)&&s.z!==fx.sel) return false; if(fx.sel&&['am','pm','eve'].includes(fx.sel)) return false; if(fx.open&&fxIsOpen(s)===false) return false; return true; }
+
+function fxRefresh(zoom){
+  const root=document.getElementById('fx'); if(!root) return;
+  root.querySelectorAll('#fxTabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===fx.view));
+  root.querySelectorAll('#fxChips button').forEach(b=>{
+    const c=b.dataset.chip; let on=false;
+    if(c==='essential') on=fx.essential; else if(c==='open') on=fx.open; else if(c==='routes') on=fx.routes;
+    else if(c.startsWith('cat:')) on=fx.cats.has(c.slice(4)); else if(c.startsWith('zone:')||c.startsWith('per:')) on=fx.sel===c.split(':')[1];
+    b.classList.toggle('active',on);
+    if(c.startsWith('cat:')||c.startsWith('zone:')) b.style.display=fx.view==='crawl'?'none':'';
+    if(c.startsWith('per:')) b.style.display=fx.view==='beer'?'none':'';
+    if(c==='open') b.style.display=fx.view==='crawl'?'none':'';
+  });
+  const foodByK={}, beerByK={};
+  FX_FOOD.forEach(s=>foodByK[s.k]=s); FX_BEER.forEach(s=>beerByK[s.k]=s);
+  root.querySelectorAll('.fx-row').forEach(r=>{
+    const isBeer=r.dataset.view==='beer', s=(isBeer?beerByK:foodByK)[r.dataset.key];
+    const ok=isBeer?fxMatchBeer(s):fxMatchFood(s);
+    r.classList.toggle('hidden',!ok);
+    const cb=r.querySelector('input[type=checkbox]');
+    if(cb){const v=cb.dataset.v; cb.checked=!!fx.visited[v]; r.classList.toggle('done',cb.checked);}
+    r.classList.toggle('near',fx.nearKeys.has(r.dataset.key)&&ok);
+  });
+  root.querySelectorAll('#fxList details').forEach(d=>{
+    const show=(d.dataset.view==='crawl'&&fx.view!=='beer'&&fx.view!=='all')||(d.dataset.view==='beer'&&fx.view!=='crawl'&&fx.view!=='all')||(fx.view==='all'&&false);
+    const any=[...d.querySelectorAll('.fx-row')].some(r=>!r.classList.contains('hidden'));
+    d.style.display=(show&&any)?'':'none';
+    if(zoom&&show&&fx.sel&&(d.dataset.zone===fx.sel||d.dataset.period===fx.sel)) d.open=true;
+  });
+  root.querySelectorAll('[data-open]').forEach(el=>{const s=beerByK[el.dataset.open];const o=fxIsOpen(s);el.textContent=o===true?'● open now':o===false?'closed now':'';el.className='fx-open'+(o===false?' fx-closed':'');});
+  // progress: food stops (26) or beer (22)
+  const beerMode=fx.view==='beer';
+  const total=beerMode?FX_BEER.length:FX_FOOD.filter(s=>s.n).length;
+  const done=beerMode?FX_BEER.filter(s=>fx.visited['b:'+s.k]).length:FX_FOOD.filter(s=>s.n&&fx.visited['f:'+s.k]).length;
+  const cnt=root.querySelector('#fxCount'); if(cnt) cnt.textContent=`${done} / ${total} visited`;
+  const bar=root.querySelector('#fxBar'); if(bar) bar.style.width=(total?done/total*100:0)+'%';
+  fxDraw(zoom);
+}
+
+function fxLoadLeaflet(cb){
+  if(window.L) return cb();
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(l);
+  const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; s.onload=cb;
+  s.onerror=()=>{const m=document.getElementById('fxMap'); if(m) m.innerHTML='<p style="padding:20px;font-size:13px">Map could not load (offline?). The list and Google Maps links below still work.</p>';};
+  document.head.appendChild(s);
+}
+function fxPinHtml(label,cls,size){return L.divIcon({className:'',html:`<div class="fx-pin ${cls}" style="width:${size}px;height:${size}px">${label}</div>`,iconSize:[size,size],iconAnchor:[size/2,size/2],popupAnchor:[0,-size/2]});}
+function fxDraw(zoom){
+  if(!fx.map||!window.L) return;
+  fx.layers.clearLayers(); fx.markers={};
+  const pts=[];
+  const all=[];
+  FX_FOOD.forEach(s=>{ if(fx.view==='all'||fxMatchFood(s)) all.push({s,src:'food'}); });
+  FX_BEER.forEach(s=>{ if(fx.view==='all'?(!(fx.essential&&!s.star)&&!(fx.cats.size&&!fx.cats.has(s.cat))):fxMatchBeer(s)) all.push({s,src:'beer'}); });
+  const seen=new Set();
+  all.forEach(({s,src})=>{
+    const shared = (src==='food'&&s.both)||(src==='beer'&&s.both);
+    const key=s.k;
+    if(shared){ if(seen.has(key)) return; seen.add(key); }
+    const near=fx.nearKeys.has(key);
+    let icon;
+    if(shared) icon=fxPinHtml(src==='food'?s.n:'B'+s.n,'both'+(near?' nearp':''),28);
+    else if(src==='food') icon=fxPinHtml(s.n?s.n:'⛪','food'+(near?' nearp':''),26);
+    else icon=fxPinHtml('B'+s.n,'beer'+(near?' nearp':''),28);
+    const m=L.marker(s.ll,{icon,keyboard:true,title:s.name}).addTo(fx.layers);
+    m.on('click',()=>fxNear(s));
+    m.bindPopup(()=>fxPopup(s,src,shared));
+    m.on('popupclose',()=>{ if(fx.nearKeys.size){fx.nearKeys.clear(); fxRefresh();} });
+    fx.markers[key]=m; pts.push(s.ll);
+  });
+  L.marker(FX_HOTEL.ll,{icon:fxPinHtml('⌂','hotel',30),title:FX_HOTEL.name}).addTo(fx.layers).bindPopup(`<b>${FX_HOTEL.name}</b><br>${FX_HOTEL.addr}<br><a href="https://www.google.com/maps/search/?api=1&query=${fxQ('A House Saigon',FX_HOTEL.addr)}" target="_blank" rel="noopener">Open in Google Maps</a>`);
+  pts.push(FX_HOTEL.ll);
+  if(fx.routes) fxRoutes();
+  if(zoom||!fx.fitted){ if(pts.length){fx.map.fitBounds(pts,{padding:[24,24],maxZoom:16});} fx.fitted=true; }
+}
+function fxRoutes(){
+  const wk={weight:3,opacity:.85}, gr={weight:3,opacity:.85,dashArray:'6 8'};
+  if(fx.view!=='beer'){
+    let prev=FX_HOTEL.ll;
+    FX_FOOD.filter(fxMatchFood).forEach(s=>{ L.polyline([prev,s.ll],Object.assign({color:'#C6904A'},s.mode==='walk'?wk:gr)).addTo(fx.layers); prev=s.ll; });
+  }
+  if(fx.view!=='crawl'){
+    Object.keys(FX_ZONES).forEach(z=>{
+      const list=FX_BEER.filter(s=>s.z===z&&fxMatchBeer(s)); if(!list.length) return;
+      const col=FX_ZONES[z].c;
+      const line=list.map(s=>s.ll);
+      if(line.length>1) L.polyline(line,Object.assign({color:col},wk)).addTo(fx.layers);
+      const first=list[0].ll, from=z==='A'||z==='F'||z==='G'?FX_HOTEL.ll:null;
+      if(from) L.polyline([from,first],Object.assign({color:col},gr)).addTo(fx.layers);
+    });
+  }
+}
+function fxPopup(s,src,shared){
+  const isBeer=src==='beer';
+  let h=`<div style="font-family:Inter,sans-serif;font-size:13px;min-width:190px"><b>${isBeer?'B'+s.n:(s.n||'')} ${fxEsc(s.name)}</b>${fxBadge(s.m)}<br>${fxEsc(s.addr)}<br>`;
+  if(isBeer) h+=`Hours: ${fxEsc(s.hs)}<br>Order: ${fxEsc(s.ord)}<br>Arrive: ${s.t} (suggested)<br>`;
+  else h+=`${fxEsc(s.dish)}<br>${s.t} (suggested)${s.tip?'<br>⚠ '+fxEsc(s.tip):''}<br>`;
+  if(shared) h+=`<i>On both lists.</i><br>`;
+  h+=`<a href="${fxDir(s,isBeer||s.mode==='walk'?'walking':'driving')}" target="_blank" rel="noopener">Directions</a> · <a href="${fxPlace(s)}" target="_blank" rel="noopener">Photos &amp; hours</a>`;
+  const near=[]; FX_FOOD.concat(FX_BEER).forEach(o=>{ if(o.k===s.k) return; const d=fxDist(s.ll,o.ll); if(d<=700) near.push([o,d]); });
+  const seenN={}; const uniq=near.filter(([o])=>seenN[o.k]?false:(seenN[o.k]=1)).sort((a,b)=>a[1]-b[1]);
+  h+=`<br><b>Within 700 m (${uniq.length}):</b> `+(uniq.length?uniq.slice(0,6).map(([o,d])=>fxEsc(o.name)+' '+Math.round(d/10)*10+' m').join(', '):'none')+'</div>';
+  return h;
+}
+function fxNear(s){
+  fx.nearKeys=new Set(); FX_FOOD.concat(FX_BEER).forEach(o=>{ if(o.k!==s.k&&fxDist(s.ll,o.ll)<=700) fx.nearKeys.add(o.k); });
+  Object.keys(fx.markers).forEach(k=>{ const el=fx.markers[k].getElement(); if(el){ const p=el.querySelector('.fx-pin'); if(p) p.classList.toggle('nearp',fx.nearKeys.has(k)); } });
+  document.querySelectorAll('#fx .fx-row').forEach(r=>r.classList.toggle('near',fx.nearKeys.has(r.dataset.key)&&!r.classList.contains('hidden')));
+}
+function fxFocus(k){
+  const m=fx.markers[k];
+  if(!m){ // marker hidden by filters: show everything for this view
+    fx.essential=false; fx.cats.clear(); fx.sel=null; if(fx.view!=='all') fx.view='all'; fxRefresh(); }
+  const mm=fx.markers[k]; if(!mm||!fx.map) return;
+  document.getElementById('fxMap').scrollIntoView({behavior:'smooth',block:'center'});
+  fx.map.setView(mm.getLatLng(),17); mm.openPopup();
+}
+function fxShown(){
+  const root=document.getElementById('fx'); if(!root) return;
+  fxLoadLeaflet(()=>{
+    if(!fx.map){
+      fx.map=L.map('fxMap',{scrollWheelZoom:false,tap:true}).setView(FX_HOTEL.ll,13);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(fx.map);
+      fx.layers=L.layerGroup().addTo(fx.map);
+      fx.map.on('click',()=>{ if(fx.nearKeys.size){fx.nearKeys.clear(); fxRefresh();} });
+    }
+    setTimeout(()=>{fx.map.invalidateSize(); fx.fitted=false; fxDraw(true);},60);
+  });
+}
+function initFx(){ const root=document.getElementById('fx'); if(root) fxBuild(root); }
+
 renderCities();
+initFx();
+
+/* ---- city guide page ---- */
+let cpOpenId = null, cpWasActive = false;
+function openCityPage(id){
+  const card = document.getElementById('card-' + id); if (!card) return;
+  if (cpOpenId) closeCityPage();
+  const city = getActiveCities().find(c => c.id === id);
+  cpOpenId = id; cpWasActive = card.classList.contains('active');
+  document.getElementById('cpTitle').textContent = city ? city.name + ' · ' + city.tagline : '';
+  document.getElementById('cpBody').appendChild(card); card.classList.add('active');
+  const page = document.getElementById('cityPage'); page.classList.add('open'); page.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  if (id === 'hcmc') fxShown();
+}
+function closeCityPage(){
+  if (!cpOpenId) return;
+  const card = document.getElementById('card-' + cpOpenId);
+  if (card){ document.getElementById('cityCards').appendChild(card); card.classList.toggle('active', cpWasActive); }
+  document.getElementById('cityPage').classList.remove('open');
+  document.body.style.overflow = '';
+  cpOpenId = null;
+}
+function cpBack(){ if (/^#guide-/.test(location.hash)) { history.length > 1 ? history.back() : (location.hash = ''); } else closeCityPage(); }
+function cpSync(){ const m = location.hash.match(/^#guide-(\w+)$/); if (m) openCityPage(m[1]); else closeCityPage(); }
+document.getElementById('cpBack').onclick = cpBack;
+window.addEventListener('hashchange', cpSync);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && cpOpenId) cpBack(); });
+cpSync();
 </script>
 
 </body>
