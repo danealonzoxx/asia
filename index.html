@@ -391,16 +391,16 @@ let currency = 'CHF';
 const legs = [
   {stub:"9", month:"DEC", route:"Geneva → Kuala Lumpur", detail:"1 stop DOH (9h 50m layover) · Qatar Airways · 08:30 departure · lands Dec 10, 14:40", price:554.30, stay:false},
   {stub:"10–17", month:"DEC", route:"Kuala Lumpur", detail:"BTS concert on the 13th", price:0, stay:true},
-  {stub:"17", month:"DEC", route:"Kuala Lumpur → Ho Chi Minh City", detail:"Nonstop · VietJet VJ936 · 11:30–12:25 · 1h 55m", price:154.50, myr:761, stay:false},
+  {stub:"17", month:"DEC", route:"Kuala Lumpur → Ho Chi Minh City", detail:"Nonstop · VietJet VJ936 · 11:30–12:25 · 1h 55m", price:170.15, stay:false},
   {stub:"17–22", month:"DEC", route:"Ho Chi Minh City", detail:"Five nights in Saigon", price:0, stay:true},
-  {stub:"22", month:"DEC", route:"Ho Chi Minh City → Seoul", detail:"Nonstop · Vietnam Airlines VN402 · 09:25–16:25 · 5h", price:116, myr:570, stay:false},
+  {stub:"22", month:"DEC", route:"Ho Chi Minh City → Seoul", detail:"Nonstop · Vietnam Airlines VN402 · 09:25–16:25 · 5h", price:115.44, stay:false},
   {stub:"22–26", month:"DEC", route:"Seoul", detail:"Christmas in Seoul · belated birthday dinner for Claudia (the 21st)", price:0, stay:true},
-  {stub:"26", month:"DEC", route:"Seoul → Kagoshima", detail:"Nonstop · Eastar Jet ZE651 · 15:35–17:15 · 1h 40m · 15 kg checked bag included", price:131.23, stay:false},
+  {stub:"26", month:"DEC", route:"Seoul → Kagoshima", detail:"Nonstop · Eastar Jet ZE651 · 15:35–17:15 · 1h 40m · 20 kg checked bag (15 kg included + 5 kg added)", price:177, stay:false},
   {stub:"26–5", month:"DEC–JAN", route:"Kagoshima", detail:"Ring in the New Year", price:0, stay:true},
-  {stub:"5", month:"JAN", route:"Kagoshima → Taipei", detail:"China Airlines CI119 · 12:25 departure · one ticket with the onward flight, so the full CHF 378 sits here", price:378, myr:1858, stay:false},
-  {stub:"5–6", month:"JAN", route:"Taipei", detail:"Out of the airport for the evening and night", price:0, stay:true},
-  {stub:"6", month:"JAN", route:"Taipei → Kuala Lumpur", detail:"China Airlines CI721 · lands 13:25 · departure time to confirm", price:"incl.", stay:false},
-  {stub:"6–11", month:"JAN", route:"Kuala Lumpur", detail:"Jeremy's birthday on the 10th", price:0, stay:true},
+  {stub:"5", month:"JAN", route:"Kagoshima → Taipei", detail:"Nonstop · China Airlines CI119 · 12:25–13:55 · 2h 30m · arrives Terminal 2", price:210, stay:false},
+  {stub:"5–7", month:"JAN", route:"Taipei", detail:"Two nights out of the airport: land 13:55 on the 5th, fly at 16:00 on the 7th", price:0, stay:true},
+  {stub:"7", month:"JAN", route:"Taipei → Kuala Lumpur", detail:"Nonstop · Batik Air OD699 · 16:00–20:55 · 4h 55m · 20 kg checked bag and 7 kg cabin (Value fare)", price:139.28, stay:false},
+  {stub:"7–11", month:"JAN", route:"Kuala Lumpur", detail:"Fri Jan 8 Jeremy's call · Sat Jan 9 celebration with his friends · Sun Jan 10 his birthday", price:0, stay:true},
   {stub:"11", month:"JAN", route:"Kuala Lumpur → Bangkok", detail:"Nonstop · Thai Vietjet · 15:10–16:25 · 2h 15m", price:58, stay:false},
   {stub:"11–17", month:"JAN", route:"Bangkok", detail:"Flight to Manila leaves at 1:30 AM on the 17th, so check out the evening of the 16th", price:0, stay:true},
   {stub:"17", month:"JAN", route:"Bangkok → Manila", detail:"Nonstop · Cebu Pacific · 01:30–06:15 · 3h 45m", price:95, stay:false},
@@ -459,7 +459,7 @@ if (saved === 'MYR') { setCur('MYR'); } else { renderTimeline(); }
 
 const baseCities = {
   kul: {
-    id: "kul", name: "Kuala Lumpur", tagline: "Dec 10–17, Jan 6–11 and Jan 23–26",
+    id: "kul", name: "Kuala Lumpur", tagline: "Dec 10–17, Jan 7–11 and Jan 23–26",
     groups: [
       { label: "BIRTHDAY DINNER — SOMETHING INTIMATE", recos: [
         {tag:"◆", name:"Studio Restaurant", meta:"Intimate tasting menu · Plaza Batai", desc:"Dim, low-lit dining room built for a small group. Six-, eight-, or ten-course tasting menus centred on seafood and vegetables — book the whole room out if you want it just the two of you plus Jeremy's crew."}
@@ -530,17 +530,17 @@ const baseCities = {
     ]
   },
   tpe: {
-    id: "tpe", name: "Taipei", tagline: "Jan 5–6, a night out of the airport",
+    id: "tpe", name: "Taipei", tagline: "Jan 5–7, two nights out of the airport",
     groups: [
       { label: "HEADS UP", recos: [
-        {tag:"◇", name:"Check entry rules", meta:"Before you book", desc:"You are leaving the airport, so check Taiwan's entry requirements for your passport. Departure time of the onward flight is still to confirm."}
+        {tag:"◇", name:"Check entry rules", meta:"Before you book", desc:"You are leaving the airport, so check Taiwan's entry requirements for your passport. You land at 13:55 on the 5th and the flight to Kuala Lumpur leaves at 16:00 on the 7th, so you have the full day on the 6th. Planned stay: Airline Inn Taipei Ximen."}
       ]},
       { label: "THE EVENING", recos: [
         {tag:"◆", name:"Shilin Night Market", meta:"Street food", desc:"Taipei's biggest night market: oyster omelettes, fried chicken cutlets and bubble tea."},
         {tag:"◆", name:"Din Tai Fung, Xinyi Road", meta:"Soup dumplings", desc:"The original-style xiaolongbao spot, usually with a queue, so put your name down early."},
         {tag:"◈", name:"Taipei 101", meta:"Landmark", desc:"Best seen from the outside at night, or from the observation deck if the weather is clear."}
       ]},
-      { label: "IF YOU HAVE THE MORNING", recos: [
+      { label: "THE FULL DAY ON JAN 6", recos: [
         {tag:"◈", name:"Longshan Temple", meta:"Old Taipei", desc:"A busy temple open from early morning, close to the MRT."},
         {tag:"◈", name:"Ximending", meta:"Shopping and snacks", desc:"Pedestrian streets with street food and late-opening shops."}
       ]}
