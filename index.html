@@ -348,6 +348,21 @@
   .cp-bar .cp-title{font-family:'Fraunces',serif;font-size:17px;line-height:1.2;}
   .cp-wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px;}
   .cp-wrap .city-card{margin-bottom:0;}
+  /* ---- Saigon tailors ---- */
+  #tlMap{height:340px;width:100%;border:1px solid var(--line);border-radius:8px;margin:8px 0;z-index:0;}
+  .tl-card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;}
+  .tl-card.sel{border-color:var(--ochre);box-shadow:0 0 0 2px rgba(198,144,74,.25);}
+  .tl-card h5{margin:0 0 2px;font-family:'Fraunces',serif;font-weight:500;font-size:16px;color:var(--charcoal);}
+  .tl-tag{display:inline-block;font:11px 'Inter',sans-serif;padding:1px 8px;border-radius:999px;background:var(--offwhite);margin-left:4px;vertical-align:2px;}
+  .tl-tag.best{background:var(--ochre);color:#fff;}
+  .tl-meta{font-size:12.5px;color:var(--taupe);}
+  .tl-br{border-top:1px dashed var(--line);padding:8px 0 2px;margin-top:8px;font-size:13px;}
+  .tl-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+  .tl-links a,.tl-links button{font:12px 'Inter',sans-serif;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--charcoal);text-decoration:none;cursor:pointer;}
+  .tl-q{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:12.5px;}
+  .tl-q input{flex:1;min-width:0;font:13px 'Inter',sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:8px;}
+  .fx-pin.alt{border-radius:50%;background:var(--taupe);}
+  .fx-pin.dress{border-radius:50%;background:#b5527a;}
 </style>
 </head>
 <body>
@@ -656,7 +671,7 @@ function renderCities(){
       `;
     }
 
-    card.innerHTML = groupsHtml + escapeHtml + (c.id === 'hcmc' ? '<div class="fx" id="fx"></div>' : '');
+    card.innerHTML = groupsHtml + escapeHtml + (c.id === 'hcmc' ? '<div class="fx" id="fx"></div><div class="fx" id="tl"></div>' : '');
     cardsWrap.appendChild(card);
   });
 }
@@ -669,7 +684,7 @@ function showCity(id){
   document.querySelectorAll('.city-card').forEach(c => {
     c.classList.toggle('active', c.id === 'card-' + id);
   });
-  if (id === 'hcmc') fxShown();
+  if (id === 'hcmc') { fxShown(); tlShown(); }
 }
 
 function showEscape(btn, id){
@@ -829,7 +844,7 @@ function fxBuild(root){
   root.innerHTML = `
     <h4>Dec 18–21 · Saigon food &amp; beer wishlist</h4>
     <p class="fx-sub">Things we want to try, not a fixed schedule. Everything is pinned on the map in case we pass something along the way.</p>
-    <div class="fx-note"><b>Suggested shape for Fri 18 Dec:</b> street-food crawl in the morning and early afternoon, then the beer tour from about 1:30 pm. The afternoon and evening food stops are the alternatives if we skip beer. Sun 20 Dec stays free for the Hôtel des Arts brunch. Tailor measuring also needs a slot on the 18th.</div>
+    <div class="fx-note"><b>Suggested shape for Fri 18 Dec:</b> street-food crawl in the morning and early afternoon, then the beer tour from about 1:30 pm. The afternoon and evening food stops are the alternatives if we skip beer. Sun 20 Dec stays free for the Hôtel des Arts brunch. Tailor measuring also needs a slot on the 18th: see the tailors map below.</div>
     <div class="fx-tabs" id="fxTabs">
       <button data-view="crawl" class="active">Food crawl (26)</button>
       <button data-view="beer">Beer tour (22)</button>
@@ -1019,6 +1034,74 @@ function fxShown(){
     setTimeout(()=>{fx.map.invalidateSize(); fx.fitted=false; fxDraw(true);},60);
   });
 }
+
+/* ---- Saigon tailors map ---- */
+const TL=[
+ {id:'duan',n:'DUAN Tailor',type:'suit',best:1,claim:'Claims 24–48 hour express tailoring',note:'Over 30 measurements, basted fitting, forward fitting, final try-on. Prices not published: ask for the quote and the express surcharge. Confirm the 24–48 hour window covers every fitting.',web:'https://www.duantailor.com/',br:[{b:'88 Nguyễn Thái Bình, District 1',ll:[10.7685,106.6975]},{b:'161 Lý Tự Trọng, District 1',ll:[10.7752,106.6990]},{b:'465A Điện Biên Phủ, District 3',ll:[10.7740,106.6815]}]},
+ {id:'pg',n:'Phuong Giang Tailor',type:'suit',claim:'Signage says "Bespoke in 24h"',note:'From the TikTok find. Price not published.',wa:'84337299458',ig:'phuonggiangtailor',br:[{b:'96 Nam Kỳ Khởi Nghĩa, District 1',ll:[10.7742,106.6990]}]},
+ {id:'huong',n:'Huong Tailor / Huong Atelier',type:'suit',claim:'Profile says "24-hour custom tailor for tourists"',note:'Exact address not published, so the pin only marks the Bến Thành Market area. Ask on TikTok @huong.tailor.ho.chi.minh for the location.',br:[{b:'Bến Thành Market area, District 1 (exact address unknown)',ll:[10.7725,106.6980],approx:1}]},
+ {id:'nhut',n:'Nhựt Tailor',type:'suit',alt:1,claim:'One older guide says within 48 hours, a later one says about 3 days',note:'Backup. Open 8 AM–7 PM daily per a published guide. Confirm the timing in writing.',br:[{b:'106 Lý Tự Trọng, District 1',ll:[10.7770,106.7000]}]},
+ {id:'bn',n:'Bích Ngọc, Bến Thành Market',type:'dress',claim:'Dress stall for Dane',note:'South Gate of Bến Thành Market, stalls 298-300-358. Card lists baju kurung, kebaya and traditional wear. Ask if they custom-make and how fast.',tel:'+84938873604',br:[{b:'Bến Thành Market, South Gate, District 1',ll:[10.7716,106.6983],approx:1}]}
+];
+const tl={map:null,layers:null,filter:'all',store:{}};
+try{tl.store=JSON.parse(localStorage.getItem('tailorNotes')||'{}')||{};}catch(e){}
+function tlBuild(root){
+  root.innerHTML=`<h4>Saigon tailors</h4>
+  <p class="fx-sub">Suit for Jeremy (48 hours) and a dress for Dane. Pins are approximate; use the buttons for exact directions.</p>
+  <div class="fx-note" id="tlClock"></div>
+  <div class="fx-tabs" id="tlTabs"><button data-f="all" class="active">All</button><button data-f="suit">Suit (48h)</button><button data-f="dress">Dress</button></div>
+  <div id="tlMap" aria-label="Map of tailors"></div>
+  <div id="tlList"></div>
+  <div class="tl-card"><h5>VMAN <span class="tl-tag">address needed</span></h5><div class="tl-meta">No reliable address found yet, so no pin. Add it once we have the address or a Google Maps link.</div></div>`;
+  root.querySelector('#tlTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tl.filter=b.dataset.f;root.querySelectorAll('#tlTabs button').forEach(x=>x.classList.toggle('active',x===b));tlDraw();});
+  root.addEventListener('click',e=>{
+    const c=e.target.closest('[data-copy]'); if(c){try{navigator.clipboard.writeText(c.dataset.copy);c.textContent='Copied';setTimeout(()=>c.textContent='Copy address',1200);}catch(x){}return;}
+    const z=e.target.closest('[data-zoom]'); if(z){const [a,b]=z.dataset.zoom.split(',').map(Number);if(tl.map){tl.map.setView([a,b],17);document.getElementById('tlMap').scrollIntoView({behavior:'smooth',block:'center'});}}
+  });
+  root.addEventListener('input',e=>{const id=e.target.dataset&&e.target.dataset.q; if(id){tl.store[id]=e.target.value;try{localStorage.setItem('tailorNotes',JSON.stringify(tl.store));}catch(x){}}});
+}
+function tlClock(){
+  const el=document.getElementById('tlClock'); if(!el) return;
+  const d=new Date(Date.now()+7*3600000), days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  el.innerHTML=`<b>Saigon time now: ${days[d.getUTCDay()]} ${d.getUTCDate()} ${mo[d.getUTCMonth()]}, ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}.</b> Flight out is Tue 22 Dec at 09:25. For a 48-hour suit, get measured by Sat 19 Dec so the final try-on lands on Mon 21 Dec at the latest.`;
+}
+function tlDraw(){
+  if(!tl.map||!window.L) return;
+  tlClock(); tl.layers.clearLayers();
+  const q=(t,b)=>encodeURIComponent(t.n+', '+b.b+', Ho Chi Minh City, Vietnam');
+  const dir=(t,b,m)=>`https://www.google.com/maps/dir/?api=1&destination=${q(t,b)}&travelmode=${m}`;
+  const pts=[FX_HOTEL.ll]; let n=0;
+  L.marker(FX_HOTEL.ll,{icon:fxPinHtml('⌂','hotel',30),title:FX_HOTEL.name}).addTo(tl.layers).bindPopup('<b>A House Saigon</b><br>'+FX_HOTEL.addr);
+  const list=document.getElementById('tlList'); list.innerHTML='';
+  TL.filter(t=>tl.filter==='all'||t.type===tl.filter).forEach(t=>{
+    const card=document.createElement('div'); card.className='tl-card';
+    let h=`<h5>${fxEsc(t.n)}${t.best?'<span class="tl-tag best">best match</span>':''}${t.alt?'<span class="tl-tag">backup</span>':''}<span class="tl-tag">${t.type}</span></h5><div class="tl-meta">${fxEsc(t.claim)}${t.type==='dress'?'':' (their own claim, not verified)'}</div><div class="tl-meta" style="margin-top:4px">${fxEsc(t.note)}</div>`;
+    t.br.forEach(b=>{
+      n++; const d=fxDist(FX_HOTEL.ll,b.ll);
+      const m=L.marker(b.ll,{icon:fxPinHtml(n,t.type==='dress'?'dress':(t.alt?'alt':'food'),26),title:t.n}).addTo(tl.layers);
+      m.bindPopup(`<b>${fxEsc(t.n)}</b><br>${fxEsc(b.b)}<br>${(d/1000).toFixed(1)} km from the hotel${b.approx?'<br><i>Approximate pin</i>':''}`);
+      m.on('click',()=>{document.querySelectorAll('.tl-card').forEach(c=>c.classList.remove('sel'));card.classList.add('sel');card.scrollIntoView({behavior:'smooth',block:'nearest'});});
+      pts.push(b.ll);
+      h+=`<div class="tl-br"><b>${n}.</b> ${fxEsc(b.b)}${b.approx?' <span class="tl-meta">(area only)</span>':''}<div class="tl-meta">${(d/1000).toFixed(1)} km from the hotel, straight-line</div><div class="tl-links"><a href="${dir(t,b,'walking')}" target="_blank" rel="noopener">🚶 Walk</a><a href="${dir(t,b,'driving')}" target="_blank" rel="noopener">🚗 Grab / car</a><a href="https://www.google.com/maps/search/?api=1&query=${q(t,b)}" target="_blank" rel="noopener">Open in Maps</a><button data-copy="${fxEsc(b.b+', Ho Chi Minh City')}">Copy address</button><button data-zoom="${b.ll}">Show on map</button></div></div>`;
+    });
+    h+=`<div class="tl-links">${t.web?`<a href="${t.web}" target="_blank" rel="noopener">Website</a>`:''}${t.wa?`<a href="https://wa.me/${t.wa}" target="_blank" rel="noopener">WhatsApp</a>`:''}${t.ig?`<a href="https://instagram.com/${t.ig}" target="_blank" rel="noopener">Instagram</a>`:''}${t.tel?`<a href="tel:${t.tel}">Call</a>`:''}</div><div class="tl-q"><span>Quote (VND):</span><input type="text" data-q="${t.id}" value="${fxEsc(tl.store[t.id]||'')}" placeholder="price and ready time"></div>`;
+    card.innerHTML=h; list.appendChild(card);
+  });
+  tl.map.fitBounds(pts,{padding:[28,28],maxZoom:15});
+}
+function tlShown(){
+  const root=document.getElementById('tl'); if(!root) return;
+  if(!root.dataset.built){tlBuild(root);root.dataset.built=1;}
+  fxLoadLeaflet(()=>{
+    if(!tl.map){
+      tl.map=L.map('tlMap',{scrollWheelZoom:false,tap:true}).setView(FX_HOTEL.ll,14);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(tl.map);
+      tl.layers=L.layerGroup().addTo(tl.map);
+    }
+    setTimeout(()=>{tl.map.invalidateSize();tlDraw();},80);
+  });
+}
+
 function initFx(){ const root=document.getElementById('fx'); if(root) fxBuild(root); }
 
 renderCities();
@@ -1035,7 +1118,7 @@ function openCityPage(id){
   document.getElementById('cpBody').appendChild(card); card.classList.add('active');
   const page = document.getElementById('cityPage'); page.classList.add('open'); page.scrollTop = 0;
   document.body.style.overflow = 'hidden';
-  if (id === 'hcmc') fxShown();
+  if (id === 'hcmc') { fxShown(); tlShown(); }
 }
 function closeCityPage(){
   if (!cpOpenId) return;
