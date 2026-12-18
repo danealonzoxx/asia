@@ -1040,6 +1040,7 @@ const TL=[
  {id:'duan',n:'DUAN Tailor',type:'suit',best:1,claim:'Claims 24–48 hour express tailoring',note:'Over 30 measurements, basted fitting, forward fitting, final try-on. Prices not published: ask for the quote and the express surcharge. Confirm the 24–48 hour window covers every fitting.',web:'https://www.duantailor.com/',br:[{b:'88 Nguyễn Thái Bình, District 1',ll:[10.7685,106.6975]},{b:'161 Lý Tự Trọng, District 1',ll:[10.7752,106.6990]},{b:'465A Điện Biên Phủ, District 3',ll:[10.7740,106.6815]}]},
  {id:'pg',n:'Phuong Giang Tailor',type:'suit',claim:'Signage says "Bespoke in 24h"',note:'From the TikTok find. Price not published.',wa:'84337299458',ig:'phuonggiangtailor',br:[{b:'96 Nam Kỳ Khởi Nghĩa, District 1',ll:[10.7742,106.6990]}]},
  {id:'huong',n:'Huong Tailor / Huong Atelier',type:'suit',claim:'Profile says "24-hour custom tailor for tourists"',note:'Exact address not published, so the pin only marks the Bến Thành Market area. Ask on TikTok @huong.tailor.ho.chi.minh for the location.',br:[{b:'Bến Thành Market area, District 1 (exact address unknown)',ll:[10.7725,106.6980],approx:1}]},
+ {id:'vman',n:'V.MAN Tailor',type:'suit',claim:'Instagram bio says "Express tailoring from 2 to 5 days"',note:'Not guaranteed 48 hours: ask if a 2-day turnaround is possible before measuring. Has a hybrid tailoring option (a recent post says "just a few days"). Price not published.',web:'https://vmantailorbespokesuit.com',ig:'vmantailorsaigon',br:[{b:'92 Mạc Thị Bưởi, District 1',ll:[10.7745,106.7040],approx:1}]},
  {id:'nhut',n:'Nhựt Tailor',type:'suit',alt:1,claim:'One older guide says within 48 hours, a later one says about 3 days',note:'Backup. Open 8 AM–7 PM daily per a published guide. Confirm the timing in writing.',br:[{b:'106 Lý Tự Trọng, District 1',ll:[10.7770,106.7000]}]},
  {id:'bn',n:'Bích Ngọc, Bến Thành Market',type:'dress',claim:'Dress stall for Dane',note:'South Gate of Bến Thành Market, stalls 298-300-358. Card lists baju kurung, kebaya and traditional wear. Ask if they custom-make and how fast.',tel:'+84938873604',br:[{b:'Bến Thành Market, South Gate, District 1',ll:[10.7716,106.6983],approx:1}]}
 ];
@@ -1052,7 +1053,7 @@ function tlBuild(root){
   <div class="fx-tabs" id="tlTabs"><button data-f="all" class="active">All</button><button data-f="suit">Suit (48h)</button><button data-f="dress">Dress</button></div>
   <div id="tlMap" aria-label="Map of tailors"></div>
   <div id="tlList"></div>
-  <div class="tl-card"><h5>VMAN <span class="tl-tag">address needed</span></h5><div class="tl-meta">No reliable address found yet, so no pin. Add it once we have the address or a Google Maps link.</div></div>`;
+  `;
   root.querySelector('#tlTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tl.filter=b.dataset.f;root.querySelectorAll('#tlTabs button').forEach(x=>x.classList.toggle('active',x===b));tlDraw();});
   root.addEventListener('click',e=>{
     const c=e.target.closest('[data-copy]'); if(c){try{navigator.clipboard.writeText(c.dataset.copy);c.textContent='Copied';setTimeout(()=>c.textContent='Copy address',1200);}catch(x){}return;}
